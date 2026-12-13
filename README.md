@@ -1,73 +1,70 @@
 # H4X
-Afshin Golzarfar
-40313432
+**افشین گلزارفر – 40313432**
 
-H4X is a small educational operating system for the RISC-V architecture. It
-is designed to make the path from machine startup to an interactive user
-program easy to read, build, and extend.
+## اصلاً H4X چیه؟
 
-The project contains a compact kernel, a user-space library, a command shell,
-an in-memory file system, process management, timers, traps, and a complete
-system-call path. The implementation favors clear control flow and useful
-extension points over production-level hardware support.
+H4X یه سیستم‌عامل کوچیک و آموزشیه که با معماری RISC-V ساخته شده. هدف اصلیش اینه که بتونیم بهتر بفهمیم یه سیستم‌عامل از لحظه‌ای که روشن می‌شه تا وقتی که برنامه‌های کاربر اجرا می‌شن، چه مراحلی رو طی می‌کنه.
 
-## What H4X demonstrates
+توی این پروژه سعی شده بخش‌های مختلف سیستم‌عامل تا جای ممکن ساده و قابل‌فهم باشن تا بشه راحت‌تر کدهاشون رو بررسی کرد و فهمید هر قسمت دقیقاً چه کاری انجام می‌ده.
 
-- Direct boot on the QEMU `virt` machine
-- RISC-V supervisor-mode startup and user-mode programs
-- Trap entry, trap return, and system-call dispatch
-- Process records with parent and child relationships
-- `fork`, `wait`, `exit`, `kill`, `exec`, and process inspection
-- Timer ticks, sleeping processes, and scheduler hooks
-- Kernel allocation and a deliberately simple virtual-memory layer
-- In-memory files, directories, inodes, file descriptors, and pipes
-- An interactive shell with built-in commands
-- Nested shells created through the H4X process interface
-- Automatic native or container-based builds
+H4X بخش‌های مختلفی مثل Kernel، کتابخونه فضای کاربر، Shell، مدیریت پردازش‌ها، تایمر، سیستم فایل و System Callها رو داره. در واقع با بررسی این پروژه می‌تونیم ببینیم این قسمت‌ها چطوری کنار هم کار می‌کنن و چطور با هم ارتباط دارن.
 
-H4X is intentionally small. Several low-level parts are teaching baselines
-rather than complete replacements for a mature operating system. Those
-boundaries are kept visible in the source so they can become practical
-assignments or experiments.
+## توی H4X چه چیزهایی داریم؟
 
-## Repository layout
+این پروژه قابلیت‌های مختلفی داره که مهم‌ترینشون ایناست:
 
-```text
-kernel/     Kernel C and assembly files
-user/       User programs, shell, user library, and startup code
-include/    Headers shared by kernel tools and user programs
-tools/      File-system image builder
-scripts/    Smoke tests and helper scripts
-Makefile    Native and container build rules
-Dockerfile  Reproducible build environment
-README.md   Project guide
+- سیستم‌عامل مستقیماً روی ماشین مجازی QEMU با معماری `virt` اجرا می‌شه.
+- مراحل اولیه راه‌اندازی سیستم و اجرای برنامه‌ها در حالت‌های مختلف پردازنده پیاده‌سازی شده.
+- مدیریت Trap و انتقال بین User Mode و Kernel Mode رو داریم.
+- اطلاعات مربوط به پردازش‌ها و ارتباط بین پردازش والد و فرزند نگهداری می‌شه.
+- دستورهایی مثل `fork`، `wait`، `exit`، `kill` و `exec` پشتیبانی می‌شن.
+- سیستم می‌تونه پردازش‌ها رو زمان‌بندی کنه و وضعیت خواب و بیداری اون‌ها رو مدیریت کنه.
+- برای تخصیص حافظه، بخش‌های مربوط به مدیریت حافظه در کرنل وجود دارن.
+- یک سیستم فایل ساده داریم که امکان کار با فایل‌ها، پوشه‌ها و Pipeها رو فراهم می‌کنه.
+- یک Shell تعاملی وجود داره که می‌تونیم دستورهای مختلف رو داخلش اجرا کنیم.
+- می‌تونیم از داخل Shell، یک Shell دیگه بسازیم و بین اون‌ها جابه‌جا بشیم.
+- برای ساخت و اجرای پروژه هم می‌تونیم از ابزارهای خود سیستم یا محیط Docker استفاده کنیم.
+
+البته باید حواسمون باشه که H4X قرار نیست یک سیستم‌عامل کامل و حرفه‌ای مثل لینوکس باشه. بعضی از قسمت‌هاش عمداً ساده نگه داشته شدن تا بشه راحت‌تر اون‌ها رو یاد گرفت و در آینده قابلیت‌های جدیدی بهشون اضافه کرد.
+
+## ساختار پروژه چطوریه؟
+
+وقتی وارد پوشه اصلی پروژه می‌شیم، با چند پوشه و فایل مهم روبه‌رو می‌شیم که هرکدوم مسئولیت مشخصی دارن:
+
+```text id="a4gk2p"
+kernel/     کدهای اصلی Kernel
+user/       برنامه‌های کاربر، Shell و کتابخونه User Space
+include/    فایل‌های Header مشترک
+tools/      ابزارهای ساخت فایل‌سیستم
+scripts/    اسکریپت‌ها و تست‌های پروژه
+Makefile    دستورات ساخت و اجرای پروژه
+Dockerfile  تنظیم محیط آماده برای Build
+README.md   راهنمای پروژه
 ```
 
-The repository intentionally contains source files and build support only.
-Generated kernels, file-system images, PDF handbooks, rendered images, and
-local test output are ignored by Git.
+مثلاً اگر بخوایم کدهای مربوط به پردازش‌ها رو بررسی کنیم، باید سراغ پوشه `kernel/` بریم. از طرف دیگه، کدهای مربوط به Shell و برنامه‌هایی که کاربر اجرا می‌کنه داخل `user/` قرار دارن.
 
-## Requirements
+یه نکته دیگه هم اینه که فایل‌های خروجی مثل Kernel کامپایل‌شده و فایل‌سیستم ساخته‌شده داخل Git قرار نمی‌گیرن و هر وقت لازم باشه دوباره ساخته می‌شن.
 
-The preferred host setup provides:
+## برای اجرای پروژه چی لازم داریم؟
 
-- Git
-- GNU Make
-- Python 3
-- QEMU with `qemu-system-riscv64`
-- A RISC-V cross compiler, linker, and `objcopy`
+برای اینکه بتونیم H4X رو روی Ubuntu اجرا کنیم، به چند ابزار نیاز داریم:
 
-The Makefile can use Podman or Docker when the native RISC-V tools are not
-installed. A container engine is therefore a convenient alternative to
-installing the complete cross-compilation toolchain on the host.
+- Git برای دریافت و مدیریت کدهای پروژه
+- Make برای اجرای دستورات ساخت
+- Python 3 برای اسکریپت‌های موردنیاز
+- QEMU برای شبیه‌سازی سخت‌افزار
+- کامپایلر و ابزارهای مربوط به معماری RISC-V
 
-## Fresh Ubuntu setup
+اگر این ابزارها رو روی سیستم نداشته باشیم، می‌تونیم به‌جای نصب تک‌تک اون‌ها از Docker یا Podman استفاده کنیم.
 
-The following commands install the native prerequisites on a new Ubuntu
-installation:
+## نصب ابزارهای موردنیاز روی Ubuntu
 
-```bash
+برای شروع، ترمینال رو باز می‌کنیم و دستور زیر رو می‌زنیم:
+
+```bash id="niqppx"
 sudo apt update
+
 sudo apt install -y \
   git \
   build-essential \
@@ -79,19 +76,19 @@ sudo apt install -y \
   binutils-riscv64-unknown-elf
 ```
 
-The RISC-V packages are provided by the `universe` repository. If the package
-manager cannot find them, enable that repository and repeat the installation:
+اگر موقع نصب، سیستم نتونست بسته‌های مربوط به RISC-V رو پیدا کنه، احتمالاً مخزن Universe فعال نیست. برای فعال‌کردنش از این دستورها استفاده می‌کنیم:
 
-```bash
+```bash id="o8wjko"
 sudo apt install -y software-properties-common
 sudo add-apt-repository universe
 sudo apt update
+
 sudo apt install -y gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf
 ```
 
-Verify the important commands:
+بعد از نصب هم بهتره یک بار مطمئن بشیم ابزارها درست نصب شدن:
 
-```bash
+```bash id="tgurkn"
 git --version
 make --version
 python3 --version
@@ -101,189 +98,198 @@ riscv64-unknown-elf-objcopy --version
 qemu-system-riscv64 --version
 ```
 
-Clone and run the project:
+حالا می‌تونیم خود پروژه رو دریافت کنیم و وارد پوشه‌اش بشیم:
 
-```bash
+```bash id="wc5ml2"
 git clone https://github.com/H4X-OS/H4X.git
 cd H4X
 make
 make qemu
 ```
 
-### Container-only setup
+## اجرای پروژه با Docker
 
-If you do not want to install the RISC-V toolchain, QEMU, Make, or Python on
-the host, use Docker directly. Only Git and Docker are required on the host:
+اگر نخواهیم تمام ابزارهای موردنیاز رو مستقیماً روی Ubuntu نصب کنیم، یه راه دیگه هم داریم: استفاده از Docker.
 
-```bash
+در این روش فقط Git و Docker رو روی سیستم نصب می‌کنیم:
+
+```bash id="scqzl8"
 sudo apt update
 sudo apt install -y git ca-certificates docker.io
+
 sudo systemctl enable --now docker
 sudo usermod -aG docker "$USER"
+
 newgrp docker
 docker run --rm hello-world
 ```
 
-Clone H4X and run the complete build inside the image:
+بعد از اینکه Docker آماده شد، پروژه رو دریافت می‌کنیم:
 
-```bash
+```bash id="vrunrz"
 git clone https://github.com/H4X-OS/H4X.git
 cd H4X
+```
+
+حالا باید Image مربوط به پروژه رو بسازیم:
+
+```bash id="3yuk8g"
 docker build -t h4x:local .
+```
+
+در نهایت با دستور زیر پروژه رو داخل Docker اجرا می‌کنیم:
+
+```bash id="x1uk6g"
 docker run --rm -it \
   -v "$PWD:/opt/h4x" \
   -w /opt/h4x \
   h4x:local make qemu
 ```
 
-The image installs the cross compiler, binutils, QEMU, Make, and Python from
-its `Dockerfile`. The project directory is mounted into the container, so the
-generated `build/` directory is visible on the host. The `-it` flags are
-required for the interactive H4X shell.
+مزیت این روش اینه که لازم نیست همه ابزارهای مربوط به RISC-V و QEMU رو جداگانه روی سیستم نصب کنیم؛ چون همه اون‌ها داخل Docker آماده می‌شن.
 
-After the one-time Docker setup, you can also install `make` and `python3` on
-the host and use the automatic project entry point:
+همچنین پوشه پروژه به Docker متصل می‌شه و فایل‌هایی که ساخته می‌شن روی سیستم خودمون هم قابل مشاهده هستن.
 
-```bash
+بعد از راه‌اندازی اولیه Docker، می‌تونیم Make و Python رو هم روی سیستم نصب کنیم و از روش خودکار خود پروژه استفاده کنیم:
+
+```bash id="6iig5o"
 sudo apt install -y make python3
+
 make
 make qemu
 ```
 
-In that mode, the Makefile detects the missing native RISC-V tools, builds the
-image from `Dockerfile`, and invokes the build or QEMU through Docker. Podman
-can be used with the same commands by replacing `docker` with `podman`; its
-SELinux-enabled volume syntax may require adding `:Z` to the mount.
+در این حالت خود Makefile بررسی می‌کنه که ابزارهای لازم روی سیستم وجود دارن یا نه. اگر ابزارهای RISC-V نصب نباشن ولی Docker یا Podman داشته باشیم، خودش از اون‌ها استفاده می‌کنه.
 
-### How the Makefile chooses the backend
+## Makefile چطوری تصمیم می‌گیره؟
 
-The selection is automatic:
+یکی از قسمت‌های جالب پروژه اینه که لازم نیست همیشه خودمون مشخص کنیم از چه روشی برای Build استفاده بشه.
 
-| Available on the host | `make` uses | `make qemu` uses |
+Makefile اول وضعیت سیستم رو بررسی می‌کنه و بعد با توجه به ابزارهایی که نصب هستن، یکی از روش‌های زیر رو انتخاب می‌کنه:
+
+| وضعیت سیستم | اجرای `make` | اجرای `make qemu` |
 |---|---|---|
-| RISC-V compiler, linker, `objcopy`, Python, and QEMU | Native host tools | Native QEMU |
-| A container engine but no complete native toolchain | Container build | QEMU inside the container |
-| Neither complete native tools nor a container engine | Error with setup guidance | Error with setup guidance |
+| همه ابزارهای لازم نصب باشن | Build مستقیم روی سیستم | اجرای مستقیم QEMU |
+| ابزارهای RISC-V کامل نباشن ولی Docker یا Podman داشته باشیم | Build داخل کانتینر | اجرای QEMU داخل کانتینر |
+| هیچ‌کدوم از این ابزارها موجود نباشن | نمایش راهنمای نصب | نمایش راهنمای نصب |
 
-You can see which path is being used from the first line printed by Make. A
-native build prints compiler commands directly. A container build prints
-`Native RISC-V build tools not found; using ...` and then shows the
-`docker build` or `podman build` command.
+برای اینکه بفهمیم از کدوم روش استفاده شده، می‌تونیم به پیام‌هایی که ابتدای اجرای Make نمایش داده می‌شن دقت کنیم.
 
-## Build
+## چطوری پروژه رو Build کنیم؟
 
-From the project directory:
+برای ساخت پروژه، اول وارد پوشه اصلی H4X می‌شیم و دستور زیر رو اجرا می‌کنیم:
 
-```bash
+```bash id="w2vbyt"
 make
 ```
 
-The build creates files below `build/`, including the kernel ELF image, a
-flat kernel binary, object files, and the generated file-system image.
+با اجرای این دستور، فایل‌های موردنیاز سیستم‌عامل کامپایل می‌شن و خروجی‌ها داخل پوشه `build/` قرار می‌گیرن.
 
-To remove generated output:
+این خروجی‌ها شامل فایل Kernel، فایل‌های باینری و فایل‌سیستم ساخته‌شده هستن.
 
-```bash
+اگر هم خواستیم فایل‌های خروجی قبلی رو پاک کنیم و دوباره از اول Build بگیریم، از دستور زیر استفاده می‌کنیم:
+
+```bash id="8arocw"
 make clean
 ```
 
-## Run H4X
+## چطوری وارد سیستم‌عامل بشیم؟
 
-Start QEMU with the interactive shell:
+بعد از اینکه پروژه با موفقیت Build شد، برای اجرای H4X دستور زیر رو می‌زنیم:
 
-```bash
+```bash id="nqx8yw"
 make qemu
 ```
 
-QEMU runs without a graphical window and connects its serial console to the
-current terminal. Type commands at the `H4X` prompt. The root shell can be
-closed with `exit`; H4X then performs a clean QEMU shutdown instead of leaving
-the terminal attached to a halted guest.
+با اجرای این دستور، QEMU سیستم‌عامل رو بالا میاره و خروجی اون داخل همون ترمینال نمایش داده می‌شه.
 
-When a native toolchain or QEMU is unavailable, `make qemu` automatically
-builds and runs the project through the available container engine. The
-project directory is mounted into the container, so generated `build/`
-artifacts remain in the checkout.
+بعد از اینکه سیستم آماده شد، یک Shell در اختیارمون قرار می‌گیره و می‌تونیم دستورهای مختلف رو اجرا کنیم.
 
-## Shell commands
+برای خارج‌شدن از Shell هم دستور `exit` رو وارد می‌کنیم. اگر داخل Shell اصلی باشیم، سیستم‌عامل به‌صورت کامل خاموش می‌شه و QEMU هم بسته می‌شه.
 
-The shell accepts one command line at a time and supports the following
-commands:
+## چه دستورهایی داخل Shell داریم؟
 
-```text
-help
-ls
-mkdir NAME
-cd PATH
-cd ..
-pwd
-echo TEXT
-cat PATH
-welcome
-hello [NAME]
-rm PATH
-ps
-sleep TICKS
-uptime
-history
-shell
-fork-demo
-exit
+بعد از اجرای سیستم‌عامل، می‌تونیم از دستورهای مختلفی استفاده کنیم. هرکدوم از این دستورها کار مشخصی انجام می‌دن:
+
+| دستور | کاری که انجام می‌ده |
+|---|---|
+| `help` | راهنمای دستورهای موجود رو نشون می‌ده. |
+| `ls` | فایل‌ها و پوشه‌های مسیر فعلی رو نمایش می‌ده. |
+| `mkdir NAME` | یک پوشه جدید می‌سازه. |
+| `cd PATH` | وارد مسیر موردنظر می‌شه. |
+| `cd ..` | به پوشه قبلی برمی‌گرده. |
+| `pwd` | مسیر فعلی رو نشون می‌ده. |
+| `echo TEXT` | متن موردنظر رو چاپ می‌کنه. |
+| `cat PATH` | محتوای یک فایل رو نمایش می‌ده. |
+| `welcome` | دستور مرتبط با پیام خوشامدگویی. |
+| `hello [NAME]` | یک پیام سلام نمایش می‌ده. |
+| `rm PATH` | فایل یا پوشه رو حذف می‌کنه. |
+| `ps` | پردازش‌های در حال اجرا رو نشون می‌ده. |
+| `sleep TICKS` | پردازش رو برای چند Tick متوقف می‌کنه. |
+| `uptime` | مدت زمان فعالیت سیستم رو نمایش می‌ده. |
+| `history` | Shellهای فعال و شناسه پردازش اون‌ها رو نشون می‌ده. |
+| `shell` | یک Shell جدید ایجاد می‌کنه. |
+| `fork-demo` | یک نمونه از عملکرد fork رو نمایش می‌ده. |
+| `exit` | از Shell خارج می‌شه. |
+
+یه نکته جالب درباره دستور `welcome` اینه که برخلاف چیزی که ممکنه فکر کنیم، یک برنامه اجرایی نیست؛ بلکه یک فایل متنیه که داخل مسیر `/welcome` قرار داره.
+
+برای دیدن محتوای اون می‌تونیم این دستور رو اجرا کنیم:
+
+```bash id="3l7ozk"
+cat /welcome
 ```
 
-`welcome` is a text file stored at `/welcome`, not an executable program. Use
-`cat /welcome` from any directory. The `hello` command is a user-space C
-program linked into the image; it prints a greeting and optionally a name.
+دستور `hello` هم یک برنامه C هست که داخل فضای کاربر اجرا می‌شه و می‌تونه همراه با اسم دلخواه، پیام سلام نمایش بده.
 
-`sleep` pauses the current process for the requested number of timer ticks.
-The `shell` command creates a nested shell process. Each nested shell has its
-own process identifier and prompt level. `history` displays the active shell
-levels and their process identifiers. `exit` leaves the current nested shell
-and returns to its parent; leaving the root shell shuts down the guest.
+از طرف دیگه، با دستور `shell` می‌تونیم یک Shell جدید بسازیم. هر Shell شناسه پردازش مخصوص خودش رو داره و می‌تونیم با دستور `exit` از Shell فعلی خارج بشیم و به Shell قبلی برگردیم.
 
-## Tests
+## چطوری پروژه رو تست کنیم؟
 
-Run the source and assignment checks:
+برای اینکه مطمئن بشیم قسمت‌های مختلف پروژه درست کار می‌کنن، چند دستور برای اجرای تست‌ها در نظر گرفته شده.
 
-```bash
+برای اجرای تست‌های کلی پروژه:
+
+```bash id="a744xl"
 make test
 ```
 
-Run the automated QEMU interaction test:
+برای اجرای تست تعاملی در محیط QEMU هم از دستور زیر استفاده می‌کنیم:
 
-```bash
+```bash id="fxxhv6"
 make qemu-smoke
 ```
 
-The smoke test boots the kernel, exercises file commands, timers, process
-inspection, nested shells, history, and clean shutdown.
+این تست بخش‌های مختلفی مثل کار با فایل‌ها، تایمرها، مدیریت پردازش‌ها، ساخت Shellهای تو‌در‌تو، نمایش History و خروج صحیح از سیستم‌عامل رو بررسی می‌کنه.
 
-## Design notes
+## یه نگاهی به بخش‌های مهم کد بندازیم
 
-`kernel/main.c` initializes the major kernel subsystems in a readable order.
-`kernel/entry.S` and `kernel/start.c` perform the earliest machine setup.
-`kernel/proc.c` owns process records, scheduling state, sleep and wakeup
-operations, and parent-child bookkeeping. `kernel/vm.c` and `kernel/kalloc.c`
-provide the current memory baseline. `kernel/fs.c`, `kernel/file.c`,
-`kernel/bio.c`, and `kernel/log.c` form the file and transaction layers.
-`kernel/uart.c` and `kernel/console.c` provide the serial console used by the
-shell.
+برای اینکه بهتر متوجه بشیم هر قسمت از سیستم‌عامل کجا پیاده‌سازی شده، چند تا از فایل‌های مهم پروژه رو بررسی می‌کنیم:
 
-The current memory mapping is intentionally simple and is a clear extension
-point for a full Sv39 page-table implementation. The disk hook is also kept
-small and in-memory so that students can follow file operations before
-working on persistent VirtIO storage.
+- `kernel/main.c`: کار راه‌اندازی بخش‌های اصلی سیستم‌عامل رو انجام می‌ده.
+- `kernel/entry.S` و `kernel/start.c`: مربوط به مراحل اولیه روشن‌شدن و راه‌اندازی سیستم هستن.
+- `kernel/proc.c`: این فایل یکی از بخش‌های مهم پروژه‌ست و مدیریت پردازش‌ها، زمان‌بندی، خواب و بیداری و ارتباط بین پردازش والد و فرزند رو بر عهده داره.
+- `kernel/vm.c` و `kernel/kalloc.c`: مربوط به مدیریت و تخصیص حافظه هستن.
+- `kernel/fs.c`، `kernel/file.c`، `kernel/bio.c` و `kernel/log.c`: بخش‌های مختلف سیستم فایل و عملیات مربوط به فایل‌ها رو مدیریت می‌کنن.
+- `kernel/uart.c` و `kernel/console.c`: مسئول ارتباط سریال و نمایش خروجی در Shell هستن.
 
-## Source-first workflow
+در حال حاضر بخش مدیریت حافظه پروژه خیلی ساده پیاده‌سازی شده و می‌تونه در آینده کامل‌تر بشه؛ مثلاً با پیاده‌سازی کامل صفحه‌بندی Sv39.
 
-Keep generated output out of commits. A clean development cycle is:
+بخش مربوط به دیسک هم فعلاً ساده نگه داشته شده و عملیات فایل‌ها به‌صورت درون‌حافظه‌ای انجام می‌شن تا بشه قبل از کار با سخت‌افزار VirtIO، راحت‌تر با ساختار سیستم فایل آشنا شد.
 
-```bash
+## در نهایت چطوری با پروژه کار کنیم؟
+
+برای اینکه موقع توسعه پروژه فایل‌های اضافی و خروجی‌های قدیمی باقی نمونن، بهتره هر بار این مراحل رو به ترتیب انجام بدیم:
+
+```bash id="pz2iul"
 make clean
 make
 make qemu-smoke
 make test
 ```
 
-The source tree is the authoritative H4X implementation. Build products are
-reproducible and are created locally when needed.
+اول خروجی‌های قبلی رو پاک می‌کنیم، بعد پروژه رو از اول می‌سازیم و در نهایت تست‌ها رو اجرا می‌کنیم.
+
+به این شکل می‌تونیم مطمئن بشیم تغییراتی که توی کد ایجاد کردیم باعث خراب‌شدن بخش‌های دیگه نشده باشن.
+
+در کل، H4X یه محیط خوب برای آشنایی عملی با ساختار سیستم‌عامله؛ چون به‌جای اینکه فقط درباره مفاهیمی مثل پردازش، حافظه، System Call و سیستم فایل بخونیم، می‌تونیم پیاده‌سازی ساده اون‌ها رو هم داخل کد ببینیم و باهاشون کار کنیم.
