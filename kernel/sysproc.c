@@ -39,11 +39,16 @@ int sys_exec(struct trapframe *tf) {
   if (sys_argstr(tf, 0, name, sizeof(name)) < 0) return -1;
   return execproc(name);
 }
-
 int sys_getpid(struct trapframe *tf) {
   (void)tf;
   struct proc *p = myproc();
   return p ? p->pid : -1;
+}
+
+int sys_getppid(struct trapframe *tf) {
+  (void)tf;
+  struct proc *p = myproc();
+  return p ? p->parent_pid : -1;
 }
 
 int sys_sleep(struct trapframe *tf) {
